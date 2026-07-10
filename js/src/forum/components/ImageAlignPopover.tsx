@@ -1,6 +1,5 @@
 import Component from 'flarum/common/Component';
 import app from 'flarum/forum/app';
-import Tooltip from 'flarum/common/components/Tooltip';
 
 const CHOICES = [
   { key: 'left',   icon: 'fas fa-align-left',   title: 'Left' },
@@ -57,25 +56,21 @@ export default class ImageAlignPopover extends Component {
     const settingIcon = app.forum.attribute('forumaker-magicbb.icon_image');
     const icon = settingIcon || vnode.attrs.icon || 'fas fa-images';
 
-    const trigger = m(
-      Tooltip,
-      { text: label, position: 'top' },
-      m('button.Button.Button--icon',
-        {
-          type: 'button',
-          'aria-label': label,
-          'aria-haspopup': 'dialog',
-          'aria-expanded': String(this.isOpen),
-          style: 'background:transparent;box-shadow:none;transform:none;',
-          onclick: (e) => {
-            e.preventDefault();
-            this.toggle();
-            e.currentTarget.blur();
-          },
-          oncreate: (v) => { this.anchor = v.dom; },
+    const trigger = m('button.Button.Button--icon',
+      {
+        type: 'button',
+        'aria-label': label,
+        'aria-haspopup': 'dialog',
+        'aria-expanded': String(this.isOpen),
+        style: 'background:transparent;box-shadow:none;transform:none;',
+        onclick: (e) => {
+          e.preventDefault();
+          this.toggle();
+          e.currentTarget.blur();
         },
-        m('i', { className: 'icon ' + icon, 'aria-hidden': 'true' })
-      )
+        oncreate: (v) => { this.anchor = v.dom; },
+      },
+      m('i', { className: 'icon ' + icon, 'aria-hidden': 'true' })
     );
 
     let style = null;

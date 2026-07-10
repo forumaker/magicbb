@@ -1,6 +1,5 @@
 import Component from 'flarum/common/Component';
 import app from 'flarum/forum/app';
-import Tooltip from 'flarum/common/components/Tooltip';
 
 const ALERTS = [
   { key: 'info',    icon: 'fas fa-circle-info',          font: '#1E2019', bg: '#B8D3D1', border: '#B8D3D1' },
@@ -54,21 +53,17 @@ export default class AlertPickerPopover extends Component {
     const iconSetting = app.forum.attribute<string>('forumaker-magicbb.icon_info');
     const icon = iconSetting || vnode.attrs.icon || 'fas fa-circle-exclamation';
 
-    const trigger = m(
-      Tooltip,
-      { text: label, position: 'top' },
-      m('button.Button.Button--icon',
-        {
-          type: 'button',
-          'aria-label': label,
-          'aria-haspopup': 'dialog',
-          'aria-expanded': String(this.open),
-          style: 'background:transparent;box-shadow:none;transform:none;',
-          onclick: (e) => { e.preventDefault(); this.toggle(); e.currentTarget.blur(); },
-          oncreate: (v) => (this.anchor = v.dom),
-        },
-        m('i', { className: `icon ${icon}`, 'aria-hidden': 'true' })
-      )
+    const trigger = m('button.Button.Button--icon',
+      {
+        type: 'button',
+        'aria-label': label,
+        'aria-haspopup': 'dialog',
+        'aria-expanded': String(this.open),
+        style: 'background:transparent;box-shadow:none;transform:none;',
+        onclick: (e) => { e.preventDefault(); this.toggle(); e.currentTarget.blur(); },
+        oncreate: (v) => (this.anchor = v.dom),
+      },
+      m('i', { className: `icon ${icon}`, 'aria-hidden': 'true' })
     );
 
     let style = null;

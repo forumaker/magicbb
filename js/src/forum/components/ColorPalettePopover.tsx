@@ -1,6 +1,5 @@
 import Component from 'flarum/common/Component';
 import app from 'flarum/forum/app';
-import Tooltip from 'flarum/common/components/Tooltip';
 
 const DEFAULT_COLORS = [
   '#FF4D4D', '#FF8A3D', '#FFD53D', '#22C55E',
@@ -55,25 +54,21 @@ export default class ColorPalettePopover extends Component {
     const iconSetting = app.forum.attribute<string>('forumaker-magicbb.icon_color');
     const icon = iconSetting || vnode.attrs.icon || 'fas fa-palette';
 
-    const trigger = m(
-      Tooltip,
-      { text: label, position: 'top' },
-      m('button.Button.Button--icon',
-        {
-          type: 'button',
-          'aria-label': label,
-          'aria-haspopup': 'dialog',
-          'aria-expanded': String(this.open),
-          style: 'background:transparent;box-shadow:none;transform:none;',
-          onclick: (e) => {
-            e.preventDefault();
-            this.toggle();
-            e.currentTarget.blur();
-          },
-          oncreate: (v) => (this.anchor = v.dom),
+    const trigger = m('button.Button.Button--icon',
+      {
+        type: 'button',
+        'aria-label': label,
+        'aria-haspopup': 'dialog',
+        'aria-expanded': String(this.open),
+        style: 'background:transparent;box-shadow:none;transform:none;',
+        onclick: (e) => {
+          e.preventDefault();
+          this.toggle();
+          e.currentTarget.blur();
         },
-        m('i', { className: `icon ${icon}`, 'aria-hidden': 'true' })
-      )
+        oncreate: (v) => (this.anchor = v.dom),
+      },
+      m('i', { className: `icon ${icon}`, 'aria-hidden': 'true' })
     );
 
     let style = null;
